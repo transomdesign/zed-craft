@@ -1,0 +1,1117 @@
+{
+  "Set Variable": {
+    "prefix": "set",
+    "body": ["{% set ${1:variable} = ${2:value} %}$0"],
+    "description": "Set a variable"
+  },
+  "If Statement": {
+    "prefix": "if",
+    "body": ["{% if ${1:condition} %}", "\t$0", "{% endif %}"],
+    "description": "If conditional block"
+  },
+  "If-Else Statement": {
+    "prefix": "ifelse",
+    "body": [
+      "{% if ${1:condition} %}",
+      "\t${2:// if true}",
+      "{% else %}",
+      "\t${3:// if false}",
+      "{% endif %}$0"
+    ],
+    "description": "If-else conditional block"
+  },
+  "For Loop": {
+    "prefix": "for",
+    "body": ["{% for ${1:item} in ${2:items} %}", "\t$0", "{% endfor %}"],
+    "description": "For loop"
+  },
+  "For-Else Loop": {
+    "prefix": "forelse",
+    "body": [
+      "{% for ${1:item} in ${2:items} %}",
+      "\t${3:// loop content}",
+      "{% else %}",
+      "\t${4:// empty}",
+      "{% endfor %}$0"
+    ],
+    "description": "For loop with else"
+  },
+  "Block": {
+    "prefix": "block",
+    "body": ["{% block ${1:name} %}", "\t$0", "{% endblock %}"],
+    "description": "Define a block"
+  },
+  "Extends": {
+    "prefix": "extends",
+    "body": ["{% extends '${1:template}' %}$0"],
+    "description": "Extend a template"
+  },
+  "Include": {
+    "prefix": "include",
+    "body": ["{% include '${1:template}' %}$0"],
+    "description": "Include a template"
+  },
+  "Macro": {
+    "prefix": "macro",
+    "body": ["{% macro ${1:name}(${2:params}) %}", "\t$0", "{% endmacro %}"],
+    "description": "Define a macro"
+  },
+  "Import": {
+    "prefix": "import",
+    "body": ["{% import '${1:template}' as ${2:alias} %}$0"],
+    "description": "Import a template"
+  },
+  "Filter Block": {
+    "prefix": "filter",
+    "body": ["{% filter ${1:name} %}", "\t$0", "{% endfilter %}"],
+    "description": "Apply a filter to a block"
+  },
+  "Apply": {
+    "prefix": "apply",
+    "body": ["{% apply ${1:filter} %}", "\t$0", "{% endapply %}"],
+    "description": "Apply a filter (Twig 2.9+)"
+  },
+  "Embed": {
+    "prefix": "embed",
+    "body": ["{% embed '${1:template}' %}", "\t$0", "{% endembed %}"],
+    "description": "Embed a template"
+  },
+  "Autoescape": {
+    "prefix": "autoescape",
+    "body": ["{% autoescape '${1:html}' %}", "\t$0", "{% endautoescape %}"],
+    "description": "Override autoescape setting"
+  },
+  "Do": {
+    "prefix": "do",
+    "body": ["{% do ${1:expression} %}$0"],
+    "description": "Execute expression without output"
+  },
+  "Spaceless": {
+    "prefix": "spaceless",
+    "body": ["{% spaceless %}", "\t$0", "{% endspaceless %}"],
+    "description": "Remove whitespace between HTML tags"
+  },
+  "Verbatim": {
+    "prefix": "verbatim",
+    "body": ["{% verbatim %}", "\t$0", "{% endverbatim %}"],
+    "description": "Don't process Twig syntax"
+  },
+  "With": {
+    "prefix": "with",
+    "body": ["{% with { ${1:var}: ${2:value} } %}", "\t$0", "{% endwith %}"],
+    "description": "Create local scope with variables"
+  },
+  "Comment": {
+    "prefix": "comment",
+    "body": ["{# ${1:comment} #}$0"],
+    "description": "Twig comment"
+  },
+  "Output Variable": {
+    "prefix": "print",
+    "body": ["{{ ${1:variable} }}$0"],
+    "description": "Output a variable"
+  },
+
+  "Switch Statement": {
+    "prefix": "switch",
+    "body": [
+      "{% switch ${1:variable} %}",
+      "\t{% case '${2:value}' %}",
+      "\t\t$0",
+      "\t{% default %}",
+      "\t\t",
+      "{% endswitch %}"
+    ],
+    "description": "Switch template output based on a value (Craft CMS)"
+  },
+
+  "Dump and Die": {
+    "prefix": "dd",
+    "body": ["{% dd ${1:variable} %}$0"],
+    "description": "Dump variable and halt (Craft CMS debug tag)"
+  },
+  "Dump": {
+    "prefix": "dump",
+    "body": ["{% dump ${1:variable} %}$0"],
+    "description": "Log variable to debug toolbar without halting (Craft CMS)"
+  },
+  "Cache": {
+    "prefix": "cache",
+    "body": ["{% cache %}$0{% endcache %}"],
+    "description": "Cache a template fragment (Craft CMS)"
+  },
+  "Cache with Duration": {
+    "prefix": "cacheduration",
+    "body": [
+      "{% cache for ${1:1 hour} %}",
+      "\t$0",
+      "{% endcache %}"
+    ],
+    "description": "Cache fragment for a specific duration (Craft CMS)"
+  },
+  "Cache with Key": {
+    "prefix": "cachekey",
+    "body": [
+      "{% cache using key '${1:cacheKey}' %}",
+      "\t$0",
+      "{% endcache %}"
+    ],
+    "description": "Cache fragment with a custom key (Craft CMS)"
+  },
+  "CSS": {
+    "prefix": "css",
+    "body": ["{% css %}", "\t$0", "{% endcss %}"],
+    "description": "Register CSS as a <style> block (Craft CMS)"
+  },
+  "CSS File": {
+    "prefix": "cssfile",
+    "body": ["{% css '${1:path/to/file.css}' %}$0"],
+    "description": "Register an external CSS file (Craft CMS)"
+  },
+  "JS": {
+    "prefix": "js",
+    "body": ["{% js %}", "\t$0", "{% endjs %}"],
+    "description": "Register JavaScript as a <script> block (Craft CMS)"
+  },
+  "JS File": {
+    "prefix": "jsfile",
+    "body": ["{% js '${1:path/to/file.js}' %}$0"],
+    "description": "Register an external JS file (Craft CMS)"
+  },
+  "Script Tag": {
+    "prefix": "script",
+    "body": [
+      "{% script with { type: '${1:module}' } %}",
+      "\t$0",
+      "{% endscript %}"
+    ],
+    "description": "Render a <script> tag with full attribute control (Craft CMS)"
+  },
+  "HTML Block": {
+    "prefix": "html",
+    "body": [
+      "{% html at ${1|beginBody,endBody,head|} %}",
+      "\t$0",
+      "{% endhtml %}"
+    ],
+    "description": "Register arbitrary HTML at a specific page position (Craft CMS)"
+  },
+  "Expires": {
+    "prefix": "expires",
+    "body": ["{% expires '${1:1 hour}' %}$0"],
+    "description": "Set HTTP cache-control headers (Craft CMS)"
+  },
+  "Header": {
+    "prefix": "header",
+    "body": ["{% header '${1:Content-Type}: ${2:application/json}' %}$0"],
+    "description": "Set an HTTP response header (Craft CMS)"
+  },
+  "Hook": {
+    "prefix": "hook",
+    "body": ["{% hook '${1:hookName}' %}$0"],
+    "description": "Invoke a template hook for plugin injection (Craft CMS)"
+  },
+  "Namespace": {
+    "prefix": "namespace",
+    "body": ["{% namespace '${1:namespace}' %}", "\t$0", "{% endnamespace %}"],
+    "description": "Namespace form field names and HTML attributes (Craft CMS)"
+  },
+  "Nav": {
+    "prefix": "nav",
+    "body": [
+      "{% nav ${1:item} in ${2:entries} %}",
+      "\t<li>",
+      "\t\t<a href=\"{{ ${1:item}.url }}\">{{ ${1:item}.title }}</a>",
+      "\t\t{% ifchildren %}",
+      "\t\t\t<ul>",
+      "\t\t\t\t{% children %}",
+      "\t\t\t</ul>",
+      "\t\t{% endifchildren %}",
+      "\t</li>",
+      "{% endnav %}$0"
+    ],
+    "description": "Hierarchical nav menu for structure sections or category groups (Craft CMS)"
+  },
+  "Paginate": {
+    "prefix": "paginate",
+    "body": [
+      "{% paginate ${1:query} as ${2:pageInfo}, ${3:pageEntries} %}",
+      "",
+      "{% for entry in ${3:pageEntries} %}",
+      "\t$0",
+      "{% endfor %}",
+      "",
+      "{% if ${2:pageInfo}.prevUrl %}",
+      "\t<a href=\"{{ ${2:pageInfo}.prevUrl }}\">Previous</a>",
+      "{% endif %}",
+      "{% if ${2:pageInfo}.nextUrl %}",
+      "\t<a href=\"{{ ${2:pageInfo}.nextUrl }}\">Next</a>",
+      "{% endif %}"
+    ],
+    "description": "Paginate query results across multiple pages (Craft CMS)"
+  },
+  "Redirect": {
+    "prefix": "redirect",
+    "body": ["{% redirect '${1:path}' ${2:301} %}$0"],
+    "description": "Redirect the browser to a URL (Craft CMS)"
+  },
+  "Require Login": {
+    "prefix": "requirelogin",
+    "body": ["{% requireLogin %}$0"],
+    "description": "Require user to be logged in (Craft CMS)"
+  },
+  "Require Guest": {
+    "prefix": "requireguest",
+    "body": ["{% requireGuest %}$0"],
+    "description": "Require no user to be logged in (Craft CMS)"
+  },
+  "Require Admin": {
+    "prefix": "requireadmin",
+    "body": ["{% requireAdmin %}$0"],
+    "description": "Require an admin user to be logged in (Craft CMS)"
+  },
+  "Require Permission": {
+    "prefix": "requirepermission",
+    "body": ["{% requirePermission '${1:permission}' %}$0"],
+    "description": "Require user to have a specific permission (Craft CMS)"
+  },
+  "Require Edition": {
+    "prefix": "requireedition",
+    "body": ["{% requireEdition ${1:CmsEdition::Pro} %}$0"],
+    "description": "Require minimum Craft edition (Craft CMS)"
+  },
+  "Exit": {
+    "prefix": "exit",
+    "body": ["{% exit ${1:404} %}$0"],
+    "description": "End template with an HTTP status code (Craft CMS)"
+  },
+  "Tag Block": {
+    "prefix": "tagblock",
+    "body": [
+      "{% tag '${1:article}' with {",
+      "\tclass: '${2:className}'",
+      "} %}",
+      "\t$0",
+      "{% endtag %}"
+    ],
+    "description": "Render an HTML element block with dynamic attributes (Craft CMS)"
+  },
+
+  "Craft Entries Query": {
+    "prefix": "craftentries",
+    "body": [
+      "{% set ${1:entries} = craft.entries()",
+      "\t.section('${2:section}')",
+      "\t.limit(${3:10})",
+      "\t.all() %}",
+      "",
+      "{% for entry in ${1:entries} %}",
+      "\t$0",
+      "{% endfor %}"
+    ],
+    "description": "Query and loop through Craft CMS entries"
+  },
+  "Craft Entries Query (Full)": {
+    "prefix": "craftentriesfull",
+    "body": [
+      "{% set ${1:entries} = craft.entries()",
+      "\t.section('${2:sectionHandle}')",
+      "\t.type('${3:entryTypeHandle}')",
+      "\t.limit(${4:10})",
+      "\t.orderBy('${5:postDate} ${6:desc}')",
+      "\t.all() %}",
+      "",
+      "{% for entry in ${1:entries} %}",
+      "\t$0",
+      "{% endfor %}"
+    ],
+    "description": "Query Craft CMS entries with full parameters"
+  },
+  "Craft Assets Query": {
+    "prefix": "craftassets",
+    "body": [
+      "{% set ${1:assets} = craft.assets()",
+      "\t.volume('${2:volume}')",
+      "\t.limit(${3:10})",
+      "\t.all() %}",
+      "",
+      "{% for asset in ${1:assets} %}",
+      "\t$0",
+      "{% endfor %}"
+    ],
+    "description": "Query and loop through Craft CMS assets"
+  },
+  "Craft Assets Query (Full)": {
+    "prefix": "craftassetsfull",
+    "body": [
+      "{% set ${1:assets} = craft.assets()",
+      "\t.volume('${2:volumeHandle}')",
+      "\t.kind('${3:image}')",
+      "\t.limit(${4:10})",
+      "\t.orderBy('${5:dateCreated} ${6:desc}')",
+      "\t.all() %}",
+      "",
+      "{% for asset in ${1:assets} %}",
+      "\t$0",
+      "{% endfor %}"
+    ],
+    "description": "Query Craft CMS assets with full parameters"
+  },
+  "Craft Categories Query": {
+    "prefix": "craftcategories",
+    "body": [
+      "{% set ${1:categories} = craft.categories()",
+      "\t.group('${2:group}')",
+      "\t.limit(${3:10})",
+      "\t.all() %}",
+      "",
+      "{% for category in ${1:categories} %}",
+      "\t$0",
+      "{% endfor %}"
+    ],
+    "description": "Query and loop through Craft CMS categories"
+  },
+  "Craft Categories Query (Full)": {
+    "prefix": "craftcategoriesfull",
+    "body": [
+      "{% set ${1:categories} = craft.categories()",
+      "\t.group('${2:groupHandle}')",
+      "\t.level(${3:1})",
+      "\t.limit(${4:10})",
+      "\t.all() %}",
+      "",
+      "{% for category in ${1:categories} %}",
+      "\t$0",
+      "{% endfor %}"
+    ],
+    "description": "Query Craft CMS categories with full parameters"
+  },
+  "Craft Users Query": {
+    "prefix": "craftusers",
+    "body": [
+      "{% set ${1:users} = craft.users()",
+      "\t.group('${2:group}')",
+      "\t.limit(${3:10})",
+      "\t.all() %}",
+      "",
+      "{% for user in ${1:users} %}",
+      "\t$0",
+      "{% endfor %}"
+    ],
+    "description": "Query and loop through Craft CMS users"
+  },
+  "Craft Users Query (Full)": {
+    "prefix": "craftusersfull",
+    "body": [
+      "{% set ${1:users} = craft.users()",
+      "\t.group('${2:groupHandle}')",
+      "\t.can('${3:accessCp}')",
+      "\t.limit(${4:10})",
+      "\t.all() %}",
+      "",
+      "{% for user in ${1:users} %}",
+      "\t$0",
+      "{% endfor %}"
+    ],
+    "description": "Query Craft CMS users with full parameters"
+  },
+  "Craft Tags Query": {
+    "prefix": "crafttags",
+    "body": [
+      "{% set ${1:tags} = craft.tags()",
+      "\t.group('${2:group}')",
+      "\t.limit(${3:10})",
+      "\t.all() %}",
+      "",
+      "{% for tag in ${1:tags} %}",
+      "\t$0",
+      "{% endfor %}"
+    ],
+    "description": "Query and loop through Craft CMS tags"
+  },
+  "Craft Tags Query (Full)": {
+    "prefix": "crafttagsfull",
+    "body": [
+      "{% set ${1:tags} = craft.tags()",
+      "\t.group('${2:groupHandle}')",
+      "\t.limit(${3:10})",
+      "\t.orderBy('${4:title}')",
+      "\t.all() %}",
+      "",
+      "{% for tag in ${1:tags} %}",
+      "\t$0",
+      "{% endfor %}"
+    ],
+    "description": "Query Craft CMS tags with full parameters"
+  },
+  "Craft Addresses Query": {
+    "prefix": "craftaddresses",
+    "body": [
+      "{% set ${1:addresses} = craft.addresses()",
+      "\t.ownerId(${2:entry.id})",
+      "\t.all() %}",
+      "",
+      "{% for address in ${1:addresses} %}",
+      "\t$0",
+      "{% endfor %}"
+    ],
+    "description": "Query Craft CMS address elements"
+  },
+  "Craft Related Entries": {
+    "prefix": "craftrelated",
+    "body": [
+      "{% set ${1:related} = craft.entries()",
+      "\t.relatedTo(${2:entry})",
+      "\t.section('${3:sectionHandle}')",
+      "\t.limit(${4:5})",
+      "\t.all() %}",
+      "",
+      "{% for ${5:relEntry} in ${1:related} %}",
+      "\t$0",
+      "{% endfor %}"
+    ],
+    "description": "Query entries related to an element (Craft CMS)"
+  },
+  "Craft Singles": {
+    "prefix": "craftsingles",
+    "body": [
+      "{% set ${1:page} = craft.entries()",
+      "\t.section('${2:singleHandle}')",
+      "\t.one() %}$0"
+    ],
+    "description": "Fetch a single-section entry (Craft CMS)"
+  },
+
+  "Matrix Field Loop": {
+    "prefix": "matrix",
+    "body": [
+      "{% for ${1:block} in entry.${2:matrixField}.all() %}",
+      "\t{% switch ${1:block}.type.handle %}",
+      "\t\t{% case '${3:blockType}' %}",
+      "\t\t\t$0",
+      "\t{% endswitch %}",
+      "{% endfor %}"
+    ],
+    "description": "Loop through Matrix field blocks with a type switch (Craft CMS)"
+  },
+  "Matrix Block Check": {
+    "prefix": "matrixblock",
+    "body": [
+      "{% for ${1:block} in entry.${2:matrixField}.all() %}",
+      "\t{% if ${1:block}.type.handle == '${3:blockType}' %}",
+      "\t\t$0",
+      "\t{% endif %}",
+      "{% endfor %}"
+    ],
+    "description": "Loop matrix blocks and check by type handle (Craft CMS)"
+  },
+
+  "Craft Form": {
+    "prefix": "craftform",
+    "body": [
+      "<form method=\"post\">",
+      "\t{{ csrfInput() }}",
+      "\t{{ actionInput('${1:controller/action}') }}",
+      "\t{{ redirectInput('${2:path}') }}",
+      "\t$0",
+      "</form>"
+    ],
+    "description": "Craft CMS POST form with CSRF and action tokens"
+  },
+  "Craft CSRF Input": {
+    "prefix": "csrf",
+    "body": ["{{ csrfInput() }}$0"],
+    "description": "CSRF token hidden input (Craft CMS)"
+  },
+  "Craft Action Input": {
+    "prefix": "actioninput",
+    "body": ["{{ actionInput('${1:controller/action}') }}$0"],
+    "description": "Controller action hidden input (Craft CMS)"
+  },
+  "Craft Redirect Input": {
+    "prefix": "redirectinput",
+    "body": ["{{ redirectInput('${1:path}') }}$0"],
+    "description": "Redirect destination hidden input (Craft CMS)"
+  },
+  "Craft Success Message Input": {
+    "prefix": "successmessageinput",
+    "body": ["{{ successMessageInput('${1:Saved successfully.}') }}$0"],
+    "description": "Flash success message hidden input (Craft CMS)"
+  },
+  "Craft Fail Message Input": {
+    "prefix": "failmessageinput",
+    "body": ["{{ failMessageInput('${1:Something went wrong.}') }}$0"],
+    "description": "Flash error message hidden input (Craft CMS)"
+  },
+  "Craft Hidden Input": {
+    "prefix": "hiddeninput",
+    "body": ["{{ hiddenInput('${1:name}', '${2:value}') }}$0"],
+    "description": "Generic hidden input field (Craft CMS)"
+  },
+
+  "Craft Site URL": {
+    "prefix": "siteurl",
+    "body": ["{{ siteUrl('${1:path}') }}$0"],
+    "description": "Generate a site-relative URL (Craft CMS)"
+  },
+  "Craft CP URL": {
+    "prefix": "cpurl",
+    "body": ["{{ cpUrl('${1:path}') }}$0"],
+    "description": "Generate a control panel URL (Craft CMS)"
+  },
+  "Craft Action URL": {
+    "prefix": "actionurl",
+    "body": ["{{ actionUrl('${1:controller/action}') }}$0"],
+    "description": "Generate a controller action URL (Craft CMS)"
+  },
+  "Craft Data URL": {
+    "prefix": "dataurl",
+    "body": ["{{ dataUrl(${1:asset}) }}$0"],
+    "description": "Convert asset to a base64 data URL (Craft CMS)"
+  },
+  "Craft Encode URL": {
+    "prefix": "encodeurl",
+    "body": ["{{ encodeUrl('${1:url}') }}$0"],
+    "description": "Ensure URL contains only ASCII characters (Craft CMS)"
+  },
+
+  "Craft Tag Function": {
+    "prefix": "tag",
+    "body": ["{{ tag('${1:div}', {", "\tclass: '${2:className}'", "}) }}$0"],
+    "description": "Render an HTML element via function (Craft CMS)"
+  },
+  "Craft SVG": {
+    "prefix": "svg",
+    "body": ["{{ svg('${1:@webroot/icons/icon.svg}') }}$0"],
+    "description": "Render and sanitize an SVG file (Craft CMS)"
+  },
+  "Craft SVG Asset": {
+    "prefix": "svgasset",
+    "body": ["{{ svg(${1:asset}) }}$0"],
+    "description": "Render an SVG from an asset element (Craft CMS)"
+  },
+  "Craft attr()": {
+    "prefix": "attr",
+    "body": ["{{ attr({${1:class}: '${2:value}'${3:, id: '${4:el}'}}) }}$0"],
+    "description": "Generate HTML attribute string (Craft CMS)"
+  },
+  "Craft beginBody()": {
+    "prefix": "beginbody",
+    "body": ["{{ beginBody() }}$0"],
+    "description": "Output registered begin-body scripts and styles (Craft CMS)"
+  },
+  "Craft endBody()": {
+    "prefix": "endbody",
+    "body": ["{{ endBody() }}$0"],
+    "description": "Output registered end-body scripts and styles (Craft CMS)"
+  },
+  "Craft head()": {
+    "prefix": "head",
+    "body": ["{{ head() }}$0"],
+    "description": "Output registered head scripts and styles (Craft CMS)"
+  },
+
+  "Craft GraphQL Query": {
+    "prefix": "gql",
+    "body": [
+      "{% set ${1:result} = gql('{",
+      "\t${2:entries}(section: \"${3:section}\", limit: ${4:5}) {",
+      "\t\ttitle",
+      "\t\turl",
+      "\t}",
+      "}') %}$0"
+    ],
+    "description": "Execute a GraphQL query (Craft CMS)"
+  },
+  "Craft Sequence": {
+    "prefix": "seq",
+    "body": ["{{ seq('${1:name}') }}$0"],
+    "description": "Generate next number in a named sequence (Craft CMS)"
+  },
+  "Craft Render Object Template": {
+    "prefix": "renderobject",
+    "body": ["{{ renderObjectTemplate('${1:template}', ${2:object}) }}$0"],
+    "description": "Evaluate an object template string (Craft CMS)"
+  },
+  "Craft collect()": {
+    "prefix": "collect",
+    "body": ["{% set ${1:collection} = collect(${2:array}) %}$0"],
+    "description": "Create a Collection from an array (Craft CMS)"
+  },
+  "Craft entryType()": {
+    "prefix": "entrytype",
+    "body": ["{% set ${1:type} = entryType('${2:handle}') %}$0"],
+    "description": "Get an entry type reference by handle (Craft CMS)"
+  },
+  "Craft UUID": {
+    "prefix": "uuid",
+    "body": ["{{ uuid() }}$0"],
+    "description": "Generate a v4 UUID (Craft CMS)"
+  },
+  "Craft Random String": {
+    "prefix": "randomstring",
+    "body": ["{{ randomString(${1:10}) }}$0"],
+    "description": "Generate a random alphanumeric string (Craft CMS)"
+  },
+  "Craft alias()": {
+    "prefix": "alias",
+    "body": ["{{ alias('${1:@webroot}') }}$0"],
+    "description": "Parse a string as a Yii alias (Craft CMS)"
+  },
+  "Craft getenv()": {
+    "prefix": "getenv",
+    "body": ["{{ getenv('${1:MY_VAR}') }}$0"],
+    "description": "Get an environment variable value (Craft CMS)"
+  },
+  "Craft parseEnv()": {
+    "prefix": "parseenv",
+    "body": ["{{ parseEnv('${1:@MY_ENV}') }}$0"],
+    "description": "Parse environment variable or alias (Craft CMS)"
+  },
+  "Craft parseBooleanEnv()": {
+    "prefix": "parsebooleanenv",
+    "body": ["{{ parseBooleanEnv('${1:@MY_BOOLEAN}') }}$0"],
+    "description": "Parse a boolean environment variable (Craft CMS)"
+  },
+  "Craft plugin()": {
+    "prefix": "plugin",
+    "body": ["{{ plugin('${1:handle}').${2:property} }}$0"],
+    "description": "Get a plugin instance by handle (Craft CMS)"
+  },
+
+  "Craft Can View": {
+    "prefix": "canview",
+    "body": ["{% if canView(${1:element}) %}", "\t$0", "{% endif %}"],
+    "description": "Check if user can view an element (Craft CMS)"
+  },
+  "Craft Can Save": {
+    "prefix": "cansave",
+    "body": ["{% if canSave(${1:element}) %}", "\t$0", "{% endif %}"],
+    "description": "Check if user can save an element (Craft CMS)"
+  },
+  "Craft Can Delete": {
+    "prefix": "candelete",
+    "body": ["{% if canDelete(${1:element}) %}", "\t$0", "{% endif %}"],
+    "description": "Check if user can delete an element (Craft CMS)"
+  },
+  "Craft Can Duplicate": {
+    "prefix": "canduplicate",
+    "body": ["{% if canDuplicate(${1:element}) %}", "\t$0", "{% endif %}"],
+    "description": "Check if user can duplicate an element (Craft CMS)"
+  },
+  "Craft Can Create Drafts": {
+    "prefix": "cancreatedrafts",
+    "body": ["{% if canCreateDrafts(${1:element}) %}", "\t$0", "{% endif %}"],
+    "description": "Check if user can create drafts for an element (Craft CMS)"
+  },
+
+  "Craft App": {
+    "prefix": "craftapp",
+    "body": ["{{ craft.app.${1:property} }}$0"],
+    "description": "Access the Craft application instance"
+  },
+  "Craft App Request": {
+    "prefix": "craftrequest",
+    "body": ["{% set ${1:request} = craft.app.request %}", "{{ ${1:request}.${2:method} }}$0"],
+    "description": "Access the current HTTP request object (Craft CMS)"
+  },
+  "Craft App Session": {
+    "prefix": "craftsession",
+    "body": ["{% set ${1:session} = craft.app.session %}", "{{ ${1:session}.${2:getFlash('notice')} }}$0"],
+    "description": "Access the session and flash messages (Craft CMS)"
+  },
+  "Craft App Sites": {
+    "prefix": "craftsites",
+    "body": ["{% set ${1:sites} = craft.app.sites.allSites %}", "{% for ${2:site} in ${1:sites} %}", "\t$0", "{% endfor %}"],
+    "description": "Loop through all Craft CMS sites"
+  },
+
+  "Asset Transform URL": {
+    "prefix": "transform",
+    "body": ["{{ ${1:asset}.getUrl('${2:thumbnail}') }}$0"],
+    "description": "Get asset URL via a named transform (Craft CMS)"
+  },
+  "Asset Transform Inline": {
+    "prefix": "transforminline",
+    "body": [
+      "{{ ${1:asset}.getUrl({",
+      "\twidth: ${2:400},",
+      "\theight: ${3:300},",
+      "\tmode: '${4|crop,fit,stretch|}'",
+      "}) }}$0"
+    ],
+    "description": "Get asset URL via an inline transform (Craft CMS)"
+  },
+  "Asset Srcset": {
+    "prefix": "srcset",
+    "body": ["{{ ${1:asset}.getSrcset(['${2:400w}', '${3:800w}']) }}$0"],
+    "description": "Generate a srcset attribute for responsive images (Craft CMS)"
+  },
+
+  "Current User": {
+    "prefix": "currentuser",
+    "body": ["{{ currentUser.${1:fullName} }}$0"],
+    "description": "Access the currently logged-in user (Craft CMS)"
+  },
+  "Current User Check": {
+    "prefix": "currentuserif",
+    "body": ["{% if currentUser %}", "\t$0", "{% endif %}"],
+    "description": "Conditional block for logged-in users (Craft CMS)"
+  },
+  "Current User Group": {
+    "prefix": "currentusergroup",
+    "body": ["{% if currentUser.isInGroup('${1:groupHandle}') %}", "\t$0", "{% endif %}"],
+    "description": "Check if current user belongs to a group (Craft CMS)"
+  },
+  "Current Site": {
+    "prefix": "currentsite",
+    "body": ["{{ currentSite.${1:name} }}$0"],
+    "description": "Access the current site object (Craft CMS)"
+  },
+  "Dev Mode": {
+    "prefix": "devmode",
+    "body": ["{% if devMode %}", "\t$0", "{% endif %}"],
+    "description": "Conditional block when devMode is enabled (Craft CMS)"
+  },
+  "Login URL": {
+    "prefix": "loginurl",
+    "body": ["{{ loginUrl }}$0"],
+    "description": "Front-end login page URL (Craft CMS)"
+  },
+  "Logout URL": {
+    "prefix": "logouturl",
+    "body": ["{{ logoutUrl }}$0"],
+    "description": "Logout URL (Craft CMS)"
+  },
+  "System Name": {
+    "prefix": "systemname",
+    "body": ["{{ systemName }}$0"],
+    "description": "The system name from Settings (Craft CMS)"
+  },
+  "Now": {
+    "prefix": "now",
+    "body": ["{{ now|date('${1:Y-m-d}') }}$0"],
+    "description": "Current date and time (Craft CMS)"
+  },
+  "Today": {
+    "prefix": "today",
+    "body": ["{{ today|date('${1:Y-m-d}') }}$0"],
+    "description": "Midnight of the current day (Craft CMS)"
+  },
+  "Tomorrow": {
+    "prefix": "tomorrow",
+    "body": ["{{ tomorrow|date('${1:Y-m-d}') }}$0"],
+    "description": "Midnight of tomorrow (Craft CMS)"
+  },
+  "Yesterday": {
+    "prefix": "yesterday",
+    "body": ["{{ yesterday|date('${1:Y-m-d}') }}$0"],
+    "description": "Midnight of yesterday (Craft CMS)"
+  },
+
+  "Filter: markdown": {
+    "prefix": "markdown",
+    "body": ["{{ ${1:entry.body}|markdown }}$0"],
+    "description": "Render a string as Markdown (Craft CMS)"
+  },
+  "Filter: translate": {
+    "prefix": "translate",
+    "body": ["{{ '${1:message}'|t }}$0"],
+    "description": "Translate a message (Craft CMS)"
+  },
+  "Filter: translate with category": {
+    "prefix": "translatecat",
+    "body": ["{{ '${1:message}'|t('${2:site}') }}$0"],
+    "description": "Translate a message with a category (Craft CMS)"
+  },
+  "Filter: currency": {
+    "prefix": "currency",
+    "body": ["{{ ${1:price}|currency('${2:USD}') }}$0"],
+    "description": "Format a number as currency (Craft CMS)"
+  },
+  "Filter: money": {
+    "prefix": "money",
+    "body": ["{{ ${1:moneyField}|money }}$0"],
+    "description": "Output a Money field value (Craft CMS)"
+  },
+  "Filter: filesize": {
+    "prefix": "filesize",
+    "body": ["{{ ${1:asset.size}|filesize }}$0"],
+    "description": "Format bytes as a human-readable file size (Craft CMS)"
+  },
+  "Filter: date": {
+    "prefix": "dateformat",
+    "body": ["{{ ${1:entry.postDate}|date('${2:D d M Y}') }}$0"],
+    "description": "Format a date (Craft CMS)"
+  },
+  "Filter: datetime": {
+    "prefix": "datetime",
+    "body": ["{{ ${1:entry.postDate}|datetime }}$0"],
+    "description": "Format a date with its time (Craft CMS)"
+  },
+  "Filter: time": {
+    "prefix": "time",
+    "body": ["{{ ${1:entry.postDate}|time }}$0"],
+    "description": "Format a time value (Craft CMS)"
+  },
+  "Filter: timestamp": {
+    "prefix": "timestamp",
+    "body": ["{{ ${1:entry.postDate}|timestamp }}$0"],
+    "description": "Format a human-readable timestamp (Craft CMS)"
+  },
+  "Filter: atom": {
+    "prefix": "atom",
+    "body": ["{{ ${1:entry.postDate}|atom }}$0"],
+    "description": "Format date as ISO-8601 for Atom feeds (Craft CMS)"
+  },
+  "Filter: rss": {
+    "prefix": "rss",
+    "body": ["{{ ${1:entry.postDate}|rss }}$0"],
+    "description": "Format date for RSS feeds (Craft CMS)"
+  },
+  "Filter: httpdate": {
+    "prefix": "httpdate",
+    "body": ["{{ ${1:entry.postDate}|httpdate }}$0"],
+    "description": "Format date in HTTP format (Craft CMS)"
+  },
+  "Filter: duration": {
+    "prefix": "duration",
+    "body": ["{{ ${1:seconds}|duration }}$0"],
+    "description": "Build a human-readable duration expression (Craft CMS)"
+  },
+  "Filter: truncate": {
+    "prefix": "truncate",
+    "body": ["{{ ${1:string}|truncate(${2:100}) }}$0"],
+    "description": "Truncate a string at a word boundary (Craft CMS)"
+  },
+  "Filter: purify": {
+    "prefix": "purify",
+    "body": ["{{ ${1:html}|purify }}$0"],
+    "description": "Run HTML through HTML Purifier (Craft CMS)"
+  },
+  "Filter: parseRefs": {
+    "prefix": "parserefs",
+    "body": ["{{ ${1:text}|parseRefs }}$0"],
+    "description": "Parse reference tags in a string (Craft CMS)"
+  },
+  "Filter: widont": {
+    "prefix": "widont",
+    "body": ["{{ ${1:title}|widont }}$0"],
+    "description": "Insert non-breaking space between last two words (Craft CMS)"
+  },
+  "Filter: camel": {
+    "prefix": "camel",
+    "body": ["{{ ${1:string}|camel }}$0"],
+    "description": "Format a string as camelCase (Craft CMS)"
+  },
+  "Filter: pascal": {
+    "prefix": "pascal",
+    "body": ["{{ ${1:string}|pascal }}$0"],
+    "description": "Format a string as PascalCase (Craft CMS)"
+  },
+  "Filter: kebab": {
+    "prefix": "kebab",
+    "body": ["{{ ${1:string}|kebab }}$0"],
+    "description": "Format a string as kebab-case (Craft CMS)"
+  },
+  "Filter: snake": {
+    "prefix": "snake",
+    "body": ["{{ ${1:string}|snake }}$0"],
+    "description": "Format a string as snake_case (Craft CMS)"
+  },
+  "Filter: ucfirst": {
+    "prefix": "ucfirst",
+    "body": ["{{ ${1:string}|ucfirst }}$0"],
+    "description": "Capitalize the first character of a string (Craft CMS)"
+  },
+  "Filter: ucwords": {
+    "prefix": "ucwords",
+    "body": ["{{ ${1:string}|ucwords }}$0"],
+    "description": "Capitalize the first character of each word (Craft CMS)"
+  },
+  "Filter: lcfirst": {
+    "prefix": "lcfirst",
+    "body": ["{{ ${1:string}|lcfirst }}$0"],
+    "description": "Lowercase the first character of a string (Craft CMS)"
+  },
+  "Filter: ascii": {
+    "prefix": "ascii",
+    "body": ["{{ ${1:string}|ascii }}$0"],
+    "description": "Convert a string to ASCII characters (Craft CMS)"
+  },
+  "Filter: number": {
+    "prefix": "number",
+    "body": ["{{ ${1:n}|number }}$0"],
+    "description": "Format a number per user locale (Craft CMS)"
+  },
+  "Filter: percentage": {
+    "prefix": "percentage",
+    "body": ["{{ ${1:ratio}|percentage }}$0"],
+    "description": "Format a ratio as a percentage per user locale (Craft CMS)"
+  },
+  "Filter: column": {
+    "prefix": "column",
+    "body": ["{{ ${1:entries}|column('${2:id}') }}$0"],
+    "description": "Return values from a single property across an array (Craft CMS)"
+  },
+  "Filter: group": {
+    "prefix": "group",
+    "body": ["{{ ${1:entries}|group('${2:type.handle}') }}$0"],
+    "description": "Group items in an array by a key (Craft CMS)"
+  },
+  "Filter: multisort": {
+    "prefix": "multisort",
+    "body": ["{{ ${1:entries}|multisort('${2:title}') }}$0"],
+    "description": "Sort an array by one or more keys (Craft CMS)"
+  },
+  "Filter: where": {
+    "prefix": "where",
+    "body": ["{{ ${1:entries}|where('${2:enabled}', ${3:true}) }}$0"],
+    "description": "Filter an array by key-value pairs (Craft CMS)"
+  },
+  "Filter: firstWhere": {
+    "prefix": "firstwhere",
+    "body": ["{{ ${1:entries}|firstWhere('${2:id}', ${3:id}) }}$0"],
+    "description": "Get the first item matching a key-value predicate (Craft CMS)"
+  },
+  "Filter: without": {
+    "prefix": "without",
+    "body": ["{{ ${1:entries}|without(${2:entry}) }}$0"],
+    "description": "Return array without a specific element (Craft CMS)"
+  },
+  "Filter: withoutKey": {
+    "prefix": "withoutkey",
+    "body": ["{{ ${1:array}|withoutKey('${2:key}') }}$0"],
+    "description": "Return array without a specific key (Craft CMS)"
+  },
+  "Filter: unique": {
+    "prefix": "unique",
+    "body": ["{{ ${1:array}|unique }}$0"],
+    "description": "Remove duplicate values from an array (Craft CMS)"
+  },
+  "Filter: flatten": {
+    "prefix": "flatten",
+    "body": ["{{ ${1:array}|flatten }}$0"],
+    "description": "Recursively flatten a multi-dimensional array (Craft CMS)"
+  },
+  "Filter: intersect": {
+    "prefix": "intersect",
+    "body": ["{{ ${1:array1}|intersect(${2:array2}) }}$0"],
+    "description": "Return the intersection of two arrays (Craft CMS)"
+  },
+  "Filter: diff": {
+    "prefix": "diff",
+    "body": ["{{ ${1:array1}|diff(${2:array2}) }}$0"],
+    "description": "Return the difference between two arrays (Craft CMS)"
+  },
+  "Filter: indexOf": {
+    "prefix": "indexof",
+    "body": ["{{ ${1:array}|indexOf(${2:value}) }}$0"],
+    "description": "Return index of a value in an array or string (Craft CMS)"
+  },
+  "Filter: push": {
+    "prefix": "push",
+    "body": ["{% do ${1:array}|push(${2:value}) %}$0"],
+    "description": "Append a value to an array (Craft CMS)"
+  },
+  "Filter: unshift": {
+    "prefix": "unshift",
+    "body": ["{% do ${1:array}|unshift(${2:value}) %}$0"],
+    "description": "Prepend a value to an array (Craft CMS)"
+  },
+  "Filter: values": {
+    "prefix": "values",
+    "body": ["{{ ${1:array}|values }}$0"],
+    "description": "Return all array values with reset keys (Craft CMS)"
+  },
+  "Filter: encenc": {
+    "prefix": "encenc",
+    "body": ["{{ ${1:value}|encenc }}$0"],
+    "description": "Encrypt and base64-encode a string (Craft CMS)"
+  },
+  "Filter: hash": {
+    "prefix": "hash",
+    "body": ["{{ ${1:value}|hash }}$0"],
+    "description": "Prefix a string with an HMAC hash (Craft CMS)"
+  },
+  "Filter: base64_encode": {
+    "prefix": "base64encode",
+    "body": ["{{ ${1:value}|base64_encode }}$0"],
+    "description": "Base64-encode a string (Craft CMS)"
+  },
+  "Filter: base64_decode": {
+    "prefix": "base64decode",
+    "body": ["{{ ${1:value}|base64_decode }}$0"],
+    "description": "Decode a base64 string (Craft CMS)"
+  },
+  "Filter: json_encode": {
+    "prefix": "jsonencode",
+    "body": ["{{ ${1:value}|json_encode }}$0"],
+    "description": "JSON-encode a value (Craft CMS)"
+  },
+  "Filter: json_decode": {
+    "prefix": "jsondecode",
+    "body": ["{{ ${1:value}|json_decode }}$0"],
+    "description": "JSON-decode a string (Craft CMS)"
+  },
+  "Filter: literal": {
+    "prefix": "literal",
+    "body": ["{{ ${1:userInput}|literal }}$0"],
+    "description": "Escape untrusted string for use in element query params (Craft CMS)"
+  },
+  "Filter: namespace": {
+    "prefix": "namespacefilter",
+    "body": ["{{ ${1:html}|namespace('${2:prefix}') }}$0"],
+    "description": "Namespace input names and attributes in an HTML string (Craft CMS)"
+  },
+  "Filter: namespaceAttributes": {
+    "prefix": "namespaceattributes",
+    "body": ["{{ ${1:html}|namespaceAttributes('${2:prefix}') }}$0"],
+    "description": "Namespace id and other HTML attributes (Craft CMS)"
+  },
+  "Filter: namespaceInputId": {
+    "prefix": "namespaceinputid",
+    "body": ["{{ ${1:id}|namespaceInputId('${2:prefix}') }}$0"],
+    "description": "Namespace an element ID (Craft CMS)"
+  },
+  "Filter: namespaceInputName": {
+    "prefix": "namespaceinputname",
+    "body": ["{{ ${1:name}|namespaceInputName('${2:prefix}') }}$0"],
+    "description": "Namespace an input name (Craft CMS)"
+  },
+  "Filter: parseAttr": {
+    "prefix": "parseattr",
+    "body": ["{{ ${1:html}|parseAttr }}$0"],
+    "description": "Parse an HTML tag to extract its attributes (Craft CMS)"
+  },
+  "Filter: attr": {
+    "prefix": "attrfilter",
+    "body": ["{{ ${1:html}|attr({${2:class}: '${3:value}'}) }}$0"],
+    "description": "Modify an HTML tag's attributes (Craft CMS)"
+  },
+  "Filter: addClass": {
+    "prefix": "addclass",
+    "body": ["{{ ${1:html}|attr({class: '${2:newClass}'}) }}$0"],
+    "description": "Add a class to an HTML tag via attr filter (Craft CMS)"
+  },
+  "Filter: removeClass": {
+    "prefix": "removeclass",
+    "body": ["{{ ${1:html}|removeClass('${2:className}') }}$0"],
+    "description": "Remove a class from an HTML tag (Craft CMS)"
+  },
+  "Filter: append": {
+    "prefix": "append",
+    "body": ["{{ ${1:html}|append('${2:<span>extra</span>}') }}$0"],
+    "description": "Append HTML to the end of an element (Craft CMS)"
+  },
+  "Filter: prepend": {
+    "prefix": "prepend",
+    "body": ["{{ ${1:html}|prepend('${2:<span>extra</span>}') }}$0"],
+    "description": "Prepend HTML to the beginning of an element (Craft CMS)"
+  },
+  "Filter: address": {
+    "prefix": "address",
+    "body": ["{{ ${1:addressField}|address }}$0"],
+    "description": "Format an Address field value (Craft CMS)"
+  }
+}

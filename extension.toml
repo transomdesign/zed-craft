@@ -1,0 +1,16 @@
+id = "craft"
+name = "Craft CMS"
+version = "0.1.0"
+schema_version = 1
+authors = ["Lukas <lukas@transom.design>"]
+description = "Syntax highlighting, snippets, and Intellisense for Craft CMS Twig templates in Zed"
+repository = "https://github.com/transomdesign/zed-craft"
+snippets = "snippets.json"
+
+[grammars.twig]
+repository = "https://github.com/jannisborgers/tree-sitter-twig"
+commit = "723926cff978453c40ee11ca8046de0cb248873c"
+
+[language_servers.twiggy-language-server]
+name = "Twiggy Language Server"
+language = "Craft"

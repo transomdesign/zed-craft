@@ -1,0 +1,6 @@
+# zed-craft
+*.wasm
+/grammars
+
+# Rust
+/target
